@@ -1,13 +1,17 @@
 from django.contrib import messages
 from django.http import Http404
 from django.urls import reverse_lazy
-from django.views.generic import CreateView, TemplateView
+from django.views.generic import CreateView, ListView, TemplateView
 
 from accounts.mixins import SiteLoginRequiredMixin
 from subsections.data import SUBSECTIONS
 
 from .data import SECTIONS
 from .forms import ComplaintForm
+from .models import Service
+
+# скільки послуг показуємо на одній сторінці (за завданням - не більше 24-25)
+SERVICES_PER_PAGE = 25
 
 
 class HomeView(SiteLoginRequiredMixin, TemplateView):
@@ -48,3 +52,27 @@ class ComplaintView(CreateView):
             f"Дякуємо! Скаргу №{self.object.pk} прийнято. Ми відповімо на {self.object.email} протягом 2 робочих днів.",
         )
         return response
+
+
+class ServiceListView(ListView):
+    """Каталог послуг з посторінковим виведенням (по 25 на сторінку).
+
+    Для 112 послуг виходить 5 сторінок: 25 + 25 + 25 + 25 + 12.
+    """
+    model = Service
+    template_name = "main/service_list.html"
+    context_object_name = "services"
+    paginate_by = SERVICES_PER_PAGE
+
+    def get_queryset(self):
+        # pk у сортуванні - щоб порядок був стабільним і записи не "стрибали" між сторінками
+        return Service.objects.order_by("title", "pk")
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        page = context["page_obj"]
+        paginator = context["paginator"]
+        context["section_slug"] = "services"
+        context["total"] = paginator.count
+        context["page_range"] = paginator.get_elided_page_range(page.number, on_each_side=2, on_ends=1)
+        return context

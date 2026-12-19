@@ -37,6 +37,7 @@
                 </div>
             </div>
             {% endfor %}
+            <a class="nav__link {% if request.resolver_match.url_name == 'catalog' %}active{% endif %}" href="{% url 'catalog' %}">Каталог</a>
             <a class="nav__link nav__link--accent" href="{% url 'complaint' %}">Скарга</a>
         </nav>
     </div>

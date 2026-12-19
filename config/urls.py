@@ -2,7 +2,7 @@ from django.contrib import admin
 from django.urls import include, path
 
 from main.panel import AdminPanelView
-from main.views import ComplaintView
+from main.views import ComplaintView, ServiceListView
 
 urlpatterns = [
     path("admin/", admin.site.urls),
@@ -12,6 +12,8 @@ urlpatterns = [
     path("panel/", AdminPanelView.as_view(), name="panel"),
     # форма «Скарга на товар або послугу»
     path("complaint/", ComplaintView.as_view(), name="complaint"),
+    # каталог послуг з пагінацією: /catalog/?page=2
+    path("catalog/", ServiceListView.as_view(), name="catalog"),
     # реєстрація, вхід, вихід: /register/, /login/, /logout/
     path("", include("accounts.urls")),
     # підрозділи (окремий додаток): /<розділ>/<підрозділ>/

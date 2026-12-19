@@ -183,3 +183,20 @@ h1 { margin: 0 0 12px; color: #1e3a8a; }
 .alert--info { background: #e0f2fe; color: #075985; border: 1px solid #7dd3fc; }
 .auth__switch { margin: 18px 0 0; color: #6b7280; font-size: .92rem; }
 .auth__switch a { color: #2563eb; font-weight: 600; }
+
+
+/* каталог послуг і пагінатор */
+.catalog { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden;
+           box-shadow: 0 2px 10px rgba(0, 0, 0, .06); }
+.catalog th, .catalog td { padding: 10px 14px; text-align: left; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
+.catalog th { background: #1e3a8a; color: #fff; font-weight: 600; }
+.catalog tbody tr:hover { background: #f3f6ff; }
+.catalog__price { white-space: nowrap; font-weight: 600; }
+
+.pager { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; margin: 24px 0; }
+.pager__item { min-width: 38px; padding: 8px 12px; text-align: center; background: #fff; color: #1e3a8a;
+               border: 1px solid #c7d2fe; border-radius: 8px; font-weight: 500; }
+a.pager__item:hover { background: #e0e7ff; }
+.pager__item--current { background: #1e3a8a; color: #fff; border-color: #1e3a8a; }
+.pager__item--off { color: #9ca3af; border-color: #e5e7eb; }
+.pager__dots { padding: 0 4px; color: #6b7280; }

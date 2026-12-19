@@ -136,3 +136,39 @@ React + Vite. Отримує дані з Django через JSON API (`/api/...`)
 
 ### Скарга (`POST /api/complaints/`)
 ![React: скарга](screenshots/21_react_complaint_post.jpg)
+
+
+## Пагінація: каталог послуг `/catalog/`
+
+Посторінкове виведення послуг (модель `Service`) - **по 25 елементів на сторінку**
+(`SERVICES_PER_PAGE = 25` у `main/views.py`).
+
+Приклад для 112 послуг: **5 сторінок = 25 + 25 + 25 + 25 + 12**.
+
+- контролер на класі `main.views.ServiceListView` (`ListView` з `paginate_by = 25`);
+- сортування `title, pk` - порядок стабільний, записи не дублюються і не губляться між сторінками;
+- шаблон `main/templates/main/service_list.html`: таблиця, лічильник «Сторінка 2 з 5, показано 26-50»,
+  пагінатор «« ‹ Назад 1 2 3 4 5 Далі › »» з підсвіченою поточною сторінкою
+  (для великої кількості сторінок зайві згортаються в «…»);
+- посилання «Каталог» у шапці сайту;
+- неіснуюча сторінка (`?page=6`, `?page=abc`) повертає 404;
+- команда `python manage.py seed_services` доводить кількість послуг у БД до 112
+  (`--total N` - інша кількість). У `db.sqlite3` з репозиторію вже є 112 послуг;
+- тести: `main/tests_pagination.py` (розміри сторінок 25-25-25-25-12, відсутність дублів, 404, команда).
+
+Запуск:
+
+```bash
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py seed_services      # якщо в БД менше 112 послуг
+python manage.py runserver
+# відкрити http://127.0.0.1:8000/catalog/
+python manage.py test main.tests_pagination
+```
+
+Скріншоти:
+
+| Сторінка 1 (1-25) | Сторінка 2 (26-50) | Сторінка 5 (101-112, 12 шт.) |
+|---|---|---|
+| ![1](screenshots/pagination-page-1.png) | ![2](screenshots/pagination-page-2.png) | ![5](screenshots/pagination-page-5.png) |
