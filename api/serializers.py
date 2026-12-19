@@ -23,7 +23,7 @@ class EmployeeSerializer(serializers.ModelSerializer):
 class ServiceSerializer(serializers.ModelSerializer):
     class Meta:
         model = Service
-        fields = ["id", "title", "description", "price_from", "is_active"]
+        fields = ["id", "title", "description", "price_from", "is_active", "image"]
 
 
 class ClientSerializer(serializers.ModelSerializer):

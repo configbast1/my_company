@@ -47,6 +47,7 @@ class Service(models.Model):
     description = models.TextField(verbose_name="Опис")
     price_from = models.DecimalField(max_digits=10, decimal_places=2, verbose_name="Ціна від (грн)")
     is_active = models.BooleanField(default=True, verbose_name="Активна")
+    image = models.ImageField(upload_to="services/", blank=True, null=True, verbose_name="Фото")
 
     class Meta:
         verbose_name = "Послуга"

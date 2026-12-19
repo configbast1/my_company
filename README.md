@@ -231,3 +231,32 @@ Browsable API:
 
 ![project json](screenshots/api-04-project-detail-json.png)
 ![services json](screenshots/api-06-services-json-page.png)
+
+## Адмінка Django `/admin/` і фото послуг
+
+Стандартна адмінка Django налаштована для сайту «Моя Компанія». До **послуги** можна прикріпити **фото**
+(поле `Service.image`, `ImageField`, міграція `0004_service_image`; потрібна бібліотека Pillow).
+
+- Адмінка: `http://127.0.0.1:8000/admin/` (свій обліковий запис: `python manage.py createsuperuser`).
+- Усі моделі зареєстровані: відділи, співробітники, послуги, клієнти, проєкти, скарги.
+- **Послуги**: у списку - мініатюра фото, пошук, фільтр «Активна»; на формі - поле завантаження файлу, кнопка «Очистити»
+  і попередній перегляд. Файл, який не є зображенням, адмінка відхиляє.
+- Завантажені файли зберігаються в `media/services/` (`MEDIA_ROOT`), віддаються за `/media/...` (у режимі `DEBUG`).
+- Фото видно: у **каталозі** `/catalog/` (колонка «Фото») і в **REST API** (`"image": "http://.../media/services/x.jpg"`, або `null`).
+- У репозиторії для прикладу є 4 фото-заглушки (згенеровані зображення з назвою послуги), їх можна замінити
+  своїми через адмінку.
+- Тести: `main/tests_images.py` (форма має поле файлу, завантаження через адмінку, відхилення не-зображення,
+  фото в списку адмінки, каталозі та API).
+
+| Вхід в адмінку - список послуг з мініатюрами | Додавання послуги з фото |
+|---|---|
+| ![list](screenshots/admin-02-services-list-thumbnails.png) | ![add](screenshots/admin-03-add-service-with-photo.png) |
+
+| Збережено, фото й попередній перегляд | Каталог із фото |
+|---|---|
+| ![saved](screenshots/admin-04-saved-with-preview.png) | ![catalog](screenshots/admin-05-catalog-with-photos.png) |
+
+Головна сторінка адмінки та відповідь API з посиланням на фото:
+
+![index](screenshots/admin-01-index.png)
+![api](screenshots/admin-06-api-image-url.png)

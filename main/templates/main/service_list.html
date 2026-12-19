@@ -20,18 +20,19 @@
 
 <table class="catalog">
     <thead>
-        <tr><th>№</th><th>Назва послуги</th><th>Опис</th><th>Ціна від</th></tr>
+        <tr><th>№</th><th>Фото</th><th>Назва послуги</th><th>Опис</th><th>Ціна від</th></tr>
     </thead>
     <tbody>
         {% for service in services %}
         <tr>
             <td>{{ page_obj.start_index|add:forloop.counter0 }}</td>
+            <td>{% if service.image %}<img class="catalog__photo" src="{{ service.image.url }}" alt="{{ service.title }}">{% else %}<span class="catalog__nophoto">-</span>{% endif %}</td>
             <td><b>{{ service.title }}</b></td>
             <td>{{ service.description }}</td>
             <td class="catalog__price">{{ service.price_from|floatformat:0 }} грн</td>
         </tr>
         {% empty %}
-        <tr><td colspan="4">Послуг поки немає.</td></tr>
+        <tr><td colspan="5">Послуг поки немає.</td></tr>
         {% endfor %}
     </tbody>
 </table>

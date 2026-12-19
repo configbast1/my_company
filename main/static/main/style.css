@@ -200,3 +200,5 @@ a.pager__item:hover { background: #e0e7ff; }
 .pager__item--current { background: #1e3a8a; color: #fff; border-color: #1e3a8a; }
 .pager__item--off { color: #9ca3af; border-color: #e5e7eb; }
 .pager__dots { padding: 0 4px; color: #6b7280; }
+.catalog__photo { width: 72px; height: 54px; object-fit: cover; border-radius: 6px; display: block; }
+.catalog__nophoto { color: #9ca3af; }

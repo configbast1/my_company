@@ -1,4 +1,5 @@
 from django.contrib import admin
+from django.utils.html import format_html
 
 from .models import Client, Complaint, Department, Employee, Project, Service
 
@@ -28,10 +29,27 @@ class EmployeeAdmin(admin.ModelAdmin):
     search_fields = ("full_name", "email")
 
 
+# назви в шапці та на головній сторінці адмінки
+admin.site.site_header = "Моя Компанія: адміністрування"
+admin.site.site_title = "Моя Компанія"
+admin.site.index_title = "Керування сайтом"
+
+
 @admin.register(Service)
 class ServiceAdmin(admin.ModelAdmin):
-    list_display = ("title", "price_from", "is_active")
+    list_display = ("photo_preview", "title", "price_from", "is_active")
+    list_display_links = ("photo_preview", "title")
     list_filter = ("is_active",)
+    search_fields = ("title", "description")
+    readonly_fields = ("photo_preview",)
+    fields = ("title", "description", "price_from", "is_active", "image", "photo_preview")
+
+    @admin.display(description="Фото")
+    def photo_preview(self, obj):
+        """Мініатюра фото в списку та на формі редагування."""
+        if obj and obj.image:
+            return format_html('<img src="{}" alt="{}" style="height:56px;border-radius:6px">', obj.image.url, obj.title)
+        return "-"
 
 
 @admin.register(Client)
