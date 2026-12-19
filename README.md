@@ -172,3 +172,62 @@ python manage.py test main.tests_pagination
 | Сторінка 1 (1-25) | Сторінка 2 (26-50) | Сторінка 5 (101-112, 12 шт.) |
 |---|---|---|
 | ![1](screenshots/pagination-page-1.png) | ![2](screenshots/pagination-page-2.png) | ![5](screenshots/pagination-page-5.png) |
+
+## REST API на Django REST Framework: `/api/v1/`
+
+Додано `djangorestframework`. Контролери - **ViewSet-и** (`api/viewsets.py`), перетворення моделей у JSON і валідація -
+**серіалізатори** (`api/serializers.py`), права доступу - `api/permissions.py`, маршрути - `DefaultRouter` у `api/urls.py`.
+Попередні прості view `/api/company/`, `/api/services/` тощо (для React-клієнта) залишилися без змін.
+
+### Іменування ендпоінтів
+
+`/api/v1/<ресурс у множині>/[<id>/[<дія>/]]`: версія в URL, іменники в множині, без дієслів у шляху,
+дія визначається HTTP-методом, вкладені колекції - через `/<id>/<колекція>/`.
+
+| Метод і URL | Що робить | Доступ |
+|---|---|---|
+| `GET /api/v1/` | корінь API зі списком ресурсів | всі |
+| `GET /api/v1/company/` | дані про компанію та 5 розділів | всі |
+| `GET /api/v1/departments/` | відділи (+ `employees_count`) | всі |
+| `GET /api/v1/departments/{id}/employees/` | співробітники відділу | всі |
+| `GET /api/v1/employees/?department={id}` | співробітники | всі |
+| `GET /api/v1/services/?is_active=true&search=веб&ordering=-price_from` | послуги | всі |
+| `GET /api/v1/services/{id}/projects/` | проєкти, де використана послуга | всі |
+| `GET /api/v1/clients/` | клієнти (+ `projects_count`) | всі |
+| `GET /api/v1/clients/{id}/projects/` | проєкти клієнта | всі |
+| `GET /api/v1/projects/?status=in_progress&client={id}` | проєкти (з назвою клієнта і послуг) | всі |
+| `POST /api/v1/complaints/` | подати скаргу (JSON, ті самі правила, що у веб-формі) | всі |
+| `GET /api/v1/complaints/` | список скарг | лише staff |
+| `POST/PUT/PATCH/DELETE` на `departments`, `employees`, `services`, `clients`, `projects` | створення, зміна, видалення | лише staff |
+
+Усі колекції - з **пагінацією** (`count`, `next`, `previous`, `results`): 25 на сторінку, `?page=2`, `?page_size=10` (до 100).
+Пошук `?search=`, сортування `?ordering=`. Неіснуючий запис - 404, помилки валідації - 400 з описом по полях.
+
+### Browsable API
+
+Відкрийте `http://127.0.0.1:8000/api/v1/` у браузері: DRF покаже зручну HTML-сторінку (форми, фільтри, кнопка Log in -
+`/api-auth/login/`). Чистий JSON: додати `?format=json` або заголовок `Accept: application/json`.
+
+```bash
+pip install -r requirements.txt
+python manage.py runserver
+curl http://127.0.0.1:8000/api/v1/services/?page_size=3
+python manage.py test api.tests_v1
+```
+
+### Скріншоти
+
+Browsable API:
+
+| Корінь API | Послуги, сторінка 2 |
+|---|---|
+| ![root](screenshots/api-01-root-browsable.png) | ![services](screenshots/api-02-services-browsable.png) |
+
+| Проєкти | Співробітники відділу |
+|---|---|
+| ![projects](screenshots/api-03-projects-browsable.png) | ![employees](screenshots/api-05-employees-by-department.png) |
+
+Відповіді сервера (чистий JSON):
+
+![project json](screenshots/api-04-project-detail-json.png)
+![services json](screenshots/api-06-services-json-page.png)

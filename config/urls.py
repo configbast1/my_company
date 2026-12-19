@@ -8,6 +8,8 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     # JSON API для окремого React-клієнта
     path("api/", include("api.urls")),
+    # вхід/вихід для Browsable API (кнопка Log in на сторінках /api/v1/...)
+    path("api-auth/", include("rest_framework.urls")),
     # власна адмінка «Моя компанія» (стоїть до шаблону /<розділ>/)
     path("panel/", AdminPanelView.as_view(), name="panel"),
     # форма «Скарга на товар або послугу»

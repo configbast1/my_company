@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "main",
     "accounts",
+    "rest_framework",   # Django REST Framework
     "api",
     "subsections",
 ]
@@ -138,3 +139,15 @@ API_ALLOWED_ORIGINS = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
 ]
+
+
+# Django REST Framework (API v1: /api/v1/)
+REST_FRAMEWORK = {
+    "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
+    "PAGE_SIZE": 25,
+    "COERCE_DECIMAL_TO_STRING": False,  # ціни як числа, а не рядки
+    "DEFAULT_RENDERER_CLASSES": [
+        "rest_framework.renderers.JSONRenderer",
+        "rest_framework.renderers.BrowsableAPIRenderer",  # зручна сторінка для браузера
+    ],
+}
