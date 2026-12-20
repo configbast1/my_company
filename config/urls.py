@@ -1,7 +1,8 @@
 from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
-from django.urls import include, path
+from django.urls import include, path, re_path
+from django.views.static import serve
 
 from main.panel import AdminPanelView
 from main.views import ComplaintView, ServiceListView
@@ -26,6 +27,7 @@ urlpatterns = [
     path("", include("main.urls")),
 ]
 
-# у режимі розробки Django сам віддає завантажені фото з /media/
-if settings.DEBUG:
-    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+# фото послуг з /media/ (на хостингу теж, бо DEBUG вимкнено)
+urlpatterns += [
+    re_path(r"^media/(?P<path>.*)$", serve, {"document_root": settings.MEDIA_ROOT}),
+]
